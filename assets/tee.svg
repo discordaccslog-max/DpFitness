@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING t-shirt">
+  <defs>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".18" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="548" rx="190" ry="14" fill="#000" opacity=".08"/>
+  <!-- shirt body -->
+  <path d="M205 88 L252 68 Q300 108 348 68 L395 88 L512 150 L470 252 L420 228 L422 532 Q300 544 178 532 L180 228 L130 252 L88 150 Z" fill="#141414"/>
+  <path d="M205 88 L252 68 Q300 108 348 68 L395 88 L512 150 L470 252 L420 228 L422 532 Q300 544 178 532 L180 228 L130 252 L88 150 Z" fill="url(#shade)"/>
+  <!-- collar -->
+  <path d="M252 68 Q300 108 348 68 L338 64 Q300 94 262 64 Z" fill="#050505"/>
+  <path d="M256 70 Q300 104 344 70" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+  <!-- sleeve seams -->
+  <path d="M180 228 Q172 160 205 88" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M420 228 Q428 160 395 88" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M130 252 L88 150" fill="none" stroke="#2a2a2a" stroke-width="6"/>
+  <path d="M470 252 L512 150" fill="none" stroke="#2a2a2a" stroke-width="6"/>
+  <!-- print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 190)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="300" y="250" font-size="44" letter-spacing="2">FITNESS</text>
+    <text x="300" y="292" font-size="34" letter-spacing="10">IS</text>
+    <text x="300" y="346" font-size="54" letter-spacing="4">KING</text>
+  </g>
+</svg>

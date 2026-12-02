@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness Is King Tee — DpFitness</title>
+  <meta name="description" content="Fitness Is King Tee in black, sizes S and M. $30.00.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../">
+  <div class="announce">Free shipping on orders over $75</div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="../index.html"><svg viewBox="-28 -16 56 30" aria-hidden="true"><path d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/></svg>DpFitness</a>
+      <nav class="nav">
+        <a class="hide-sm" href="../index.html#shop">Shop</a>
+        <a class="hide-sm" href="../index.html#about">About</a>
+        <a class="cart-link" href="../cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#shop">Shop</a> / Fitness Is King Tee</div>
+    <section class="pdp" data-product="tee">
+      <div class="pdp-media">
+        <img src="../assets/tee.svg" alt="Fitness Is King Tee in black" width="600" height="600">
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--muted)">DpFitness</div>
+        <h1>Fitness Is King Tee</h1>
+        <div class="price">$30.00</div>
+        <p class="desc">The everyday statement piece. A heavyweight black tee with a bold white “FITNESS IS KING” print on the chest — built for the gym and worn everywhere else.</p>
+
+        <div class="opt-group">
+          <div class="opt-label">Color <span>Black</span></div>
+          <span class="swatch" title="Black"></span>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-label">Size <span data-size-label>Select a size</span></div>
+          <div class="sizes" role="group" aria-label="Size">
+            <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+            <button type="button" class="size-btn" data-size="M" aria-pressed="false">M</button>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-label">Quantity</div>
+          <div class="qty">
+            <button type="button" aria-label="Decrease quantity" data-minus>−</button>
+            <input type="number" value="1" min="1" max="10" aria-label="Quantity" data-qty>
+            <button type="button" aria-label="Increase quantity" data-plus>+</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-block" data-add>Add to cart — $30.00</button>
+        <button type="button" class="btn btn-block btn-outline" style="margin-top:10px" data-buy>Buy it now</button>
+        <p class="hint" data-hint aria-live="polite"></p>
+
+        <div class="details">
+          <details open>
+            <summary>Details</summary>
+            <ul>
+              <li>Heavyweight 100% cotton jersey</li>
+              <li>Classic unisex fit, ribbed crew neck</li>
+              <li>Screen-printed white graphic with crown mark</li>
+              <li>Pre-shrunk to keep its fit</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Size guide</summary>
+            <table class="size-table">
+              <thead><tr><th>Size</th><th>Chest</th><th>Length</th></tr></thead>
+              <tbody>
+                <tr><td>S</td><td>36–38 in</td><td>27.5 in</td></tr>
+                <tr><td>M</td><td>39–41 in</td><td>28.5 in</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details>
+            <summary>Shipping &amp; returns</summary>
+            <p>Ships in 2–4 business days. Free shipping on orders over $75. Unworn items can be returned or exchanged within 30 days.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-head"><h2>Complete the fit</h2></div>
+      <div class="grid">
+        <a class="card" href="hoodie.html">
+          <div class="card-media"><img src="../assets/hoodie.svg" alt="Fitness Is King Hoodie in black" width="600" height="600"></div>
+          <div class="card-body">
+            <div><div class="card-title">Fitness Is King Hoodie</div><div class="card-sub">Black · S, M</div></div>
+            <div class="card-price">$55.00</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="logo" href="../index.html">DpFitness</a>
+      <div>© <span data-year></span> DpFitness. Fitness is king.</div>
+    </div>
+  </footer>
+  <script src="../js/store.js"></script>
+</body>
+</html>

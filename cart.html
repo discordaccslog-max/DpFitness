@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart — DpFitness</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-base="">
+  <div class="announce">Free shipping on orders over $75</div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html"><svg viewBox="-28 -16 56 30" aria-hidden="true"><path d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/></svg>DpFitness</a>
+      <nav class="nav">
+        <a class="hide-sm" href="index.html#shop">Shop</a>
+        <a class="hide-sm" href="index.html#about">About</a>
+        <a class="cart-link" href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cart-wrap">
+      <h1>Your cart</h1>
+      <div><div data-cart-lines></div></div>
+
+      <aside class="summary" data-summary>
+        <h2>Order summary</h2>
+        <div class="summary-row"><span>Items</span><span data-items>0</span></div>
+        <div class="summary-row"><span>Subtotal</span><span data-subtotal>$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+        <div class="summary-row total"><span>Total</span><span data-total>$0.00</span></div>
+        <p class="note">Free shipping on orders over $75. Taxes calculated at checkout.</p>
+        <button type="button" class="btn btn-block" data-checkout>Checkout</button>
+        <a class="btn btn-block btn-outline" style="margin-top:10px" href="index.html#shop">Keep shopping</a>
+      </aside>
+
+      <div class="empty" data-empty hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn" href="index.html#shop">Shop the drop</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-card">
+      <h3 id="m-title">Almost there</h3>
+      <p>Online checkout is opening soon. Your cart is saved on this device — check back shortly to complete your order.</p>
+      <button type="button" class="btn btn-block" data-close>Got it</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="logo" href="index.html">DpFitness</a>
+      <div>© <span data-year></span> DpFitness. Fitness is king.</div>
+    </div>
+  </footer>
+  <script src="js/store.js"></script>
+</body>
+</html>

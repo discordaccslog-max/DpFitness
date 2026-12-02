@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING hoodie">
+  <defs>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".2" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="558" rx="200" ry="14" fill="#000" opacity=".08"/>
+  <!-- hood back -->
+  <path d="M212 160 Q200 66 300 56 Q400 66 388 160 Q300 196 212 160 Z" fill="#161616"/>
+  <!-- body + sleeves -->
+  <path d="M178 150 Q300 128 422 150 L512 214 L546 474 L492 486 L456 306 L452 540 Q300 552 148 540 L144 306 L108 486 L54 474 L88 214 Z" fill="#141414"/>
+  <path d="M178 150 Q300 128 422 150 L512 214 L546 474 L492 486 L456 306 L452 540 Q300 552 148 540 L144 306 L108 486 L54 474 L88 214 Z" fill="url(#shade)"/>
+  <!-- hood opening -->
+  <path d="M240 152 Q246 96 300 90 Q354 96 360 152 Q300 180 240 152 Z" fill="#070707"/>
+  <path d="M212 160 Q300 200 388 160" fill="none" stroke="#2a2a2a" stroke-width="4"/>
+  <!-- drawstrings -->
+  <path d="M282 172 Q278 210 276 246" fill="none" stroke="#d8d8d4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M318 172 Q322 210 324 246" fill="none" stroke="#d8d8d4" stroke-width="5" stroke-linecap="round"/>
+  <!-- sleeve seams + cuffs -->
+  <path d="M144 306 Q150 220 178 150" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M456 306 Q450 220 422 150" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M54 474 L108 486 L105 506 L51 494 Z" fill="#0a0a0a"/>
+  <path d="M546 474 L492 486 L495 506 L549 494 Z" fill="#0a0a0a"/>
+  <!-- waistband -->
+  <path d="M148 540 Q300 552 452 540 L452 562 Q300 574 148 562 Z" fill="#0a0a0a"/>
+  <!-- pocket -->
+  <path d="M212 420 L388 420 L414 516 L186 516 Z" fill="none" stroke="#050505" stroke-width="4"/>
+  <!-- print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 270)" d="M-20 9 L-20 -6 L-10 2 L0 -11 L10 2 L20 -6 L20 9 Z"/>
+    <text x="300" y="320" font-size="40" letter-spacing="3">FITNESS</text>
+    <text x="300" y="352" font-size="26" letter-spacing="8">IS</text>
+    <text x="300" y="396" font-size="46" letter-spacing="3">KING</text>
+  </g>
+</svg>
