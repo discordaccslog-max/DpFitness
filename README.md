@@ -4,8 +4,8 @@ Storefront for **DpFitness**: the "FITNESS IS KING" collection.
 
 | Listing | Price | Color | Sizes | Page |
 |---|---|---|---|---|
-| Fitness Is King Tee | $30 | Black | S, M | `products/tee.html` |
-| Fitness Is King Hoodie | $55 | Black | S, M | `products/hoodie.html` |
+| Fitness Is King Tee | $25.99 | Black | S, M | `products/tee.html` |
+| Fitness Is King Hoodie | $65.99 | Black | S, M | `products/hoodie.html` |
 
 It's a plain static site (HTML, CSS and vanilla JS) with no build step, so it runs on GitHub Pages as-is.
 
