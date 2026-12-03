@@ -28,14 +28,18 @@ css/style.css       styles
 assets/             product art, favicon
 ```
 
-## Turning on real payments
+## Payments (Square)
 
-Checkout doesn't take payments yet. To start selling:
+Checkout goes through Square payment links. They're set for each size in `js/store.js`:
 
-1. Create a payment link for each product in Stripe (or any checkout provider), adding a size option.
-2. Paste each link into `checkoutUrl` for that product in `js/store.js`, or set `CART_CHECKOUT_URL` to use one checkout for the whole cart.
+```js
+checkout: { S: "https://square.link/u/oyAVxdvb" },   // tee
+checkout: { M: "https://square.link/u/tnmqwRN6" },   // hoodie
+```
 
-"Buy it now" and Checkout will send shoppers to those links.
+To add another size, put its Square link next to the size letter, like `{ S: "...", M: "..." }`. A size with no link shows "checkout coming soon".
+
+Each product page has a **Buy now** button that opens the Square link for the selected size. The cart checks out one item at a time, since each Square link covers a single item.
 
 ## Changing prices or products
 

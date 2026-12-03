@@ -12,8 +12,8 @@ const PRODUCTS = {
     image: "assets/tee.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025852_da5fc1e3-ba60-416f-86a5-ca6c96a1018a.png",
     page: "products/tee.html",
-    // Paste a Stripe Payment Link (or any checkout URL) here to sell this item directly.
-    checkoutUrl: "",
+    // Square checkout link for each size. A size with no link shows "checkout coming soon".
+    checkout: { S: "https://square.link/u/oyAVxdvb" },
   },
   hoodie: {
     id: "hoodie",
@@ -25,16 +25,15 @@ const PRODUCTS = {
     image: "assets/hoodie.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025851_c77fda83-3c2f-4f22-bf61-9e7f96b7d4aa.png",
     page: "products/hoodie.html",
-    checkoutUrl: "",
+    checkout: { M: "https://square.link/u/tnmqwRN6" },
   },
 };
 
-// Optional: one checkout URL for the whole cart (e.g. a Shopify or Stripe checkout).
-const CART_CHECKOUT_URL = "";
 
 const CART_KEY = "dpf_cart_v1";
 const BASE = document.body.dataset.base || "";
 const money = (n) => "$" + n.toFixed(2);
+const linkFor = (id, size) => (PRODUCTS[id].checkout || {})[size] || "";
 
 // ---- cart storage (wrapped: storage can be unavailable) ----
 let memoryCart = [];
@@ -94,7 +93,22 @@ function initProductPage() {
       root.querySelectorAll(".size-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       sizeLabel.textContent = size === "S" ? "Small" : "Medium";
       hint.textContent = "";
+      updateBuy();
     });
+  });
+
+  const buyNow = root.querySelector("[data-buy]");
+  function updateBuy() {
+    if (!size) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
+    const url = linkFor(p.id, size);
+    buyNow.disabled = !url;
+    buyNow.textContent = url ? "Buy now — " + money(p.price) : "Size " + size + " checkout coming soon";
+  }
+  updateBuy();
+  buyNow.addEventListener("click", () => {
+    if (!size) { hint.textContent = "Pick a size first."; return; }
+    const url = linkFor(p.id, size);
+    if (url) window.location.href = url;
   });
 
   const qtyInput = root.querySelector("[data-qty]");
@@ -110,15 +124,6 @@ function initProductPage() {
     toast(`Added ${qty} × ${p.name} (${size}) <a href="${BASE}cart.html">View cart</a>`);
   });
 
-  const buyNow = root.querySelector("[data-buy]");
-  if (buyNow) {
-    buyNow.addEventListener("click", () => {
-      if (!size) { hint.textContent = "Pick a size first."; return; }
-      if (p.checkoutUrl) { window.location.href = p.checkoutUrl; return; }
-      addToCart(p.id, size, clamp(qtyInput.value));
-      window.location.href = BASE + "cart.html";
-    });
-  }
 }
 
 // ---- cart page ----
@@ -181,12 +186,18 @@ function initCartPage() {
 
   document.querySelector("[data-checkout]").addEventListener("click", () => {
     const items = readCart();
-    if (CART_CHECKOUT_URL) { window.location.href = CART_CHECKOUT_URL; return; }
-    // Single-product cart with a product checkout link configured → use it.
-    if (items.length === 1 && PRODUCTS[items[0].id].checkoutUrl) {
-      window.location.href = PRODUCTS[items[0].id].checkoutUrl;
+    if (items.length === 1 && items[0].qty === 1 && linkFor(items[0].id, items[0].size)) {
+      window.location.href = linkFor(items[0].id, items[0].size);
       return;
     }
+    document.querySelector("[data-pay-list]").innerHTML = items.map((i) => {
+      const p = PRODUCTS[i.id];
+      const url = linkFor(i.id, i.size);
+      const label = `${p.type} · Size ${i.size} × ${i.qty}`;
+      return url
+        ? `<a class="btn btn-block" href="${url}">Pay for ${label}</a>`
+        : `<button class="btn btn-block btn-outline" disabled>${label}: checkout coming soon</button>`;
+    }).join("");
     document.querySelector("[data-modal]").classList.add("open");
   });
   document.querySelectorAll("[data-close]").forEach((b) =>

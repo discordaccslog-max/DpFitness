@@ -245,3 +245,5 @@ button { font: inherit; cursor: pointer; }
 
 /* product photos: keep a clean square crop */
 .card-media img, .pdp-media img, .hero-art img, .line img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.secure { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
+.pay-list { display: grid; gap: 10px; }
