@@ -242,3 +242,6 @@ button { font: inherit; cursor: pointer; }
   .line { grid-template-columns: 84px 1fr; }
   .line-price { grid-column: 2; }
 }
+
+/* product photos: keep a clean square crop */
+.card-media img, .pdp-media img, .hero-art img, .line img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }

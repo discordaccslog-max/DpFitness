@@ -10,6 +10,7 @@ const PRODUCTS = {
     color: "Black",
     sizes: ["S", "M"],
     image: "assets/tee.svg",
+    photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025852_da5fc1e3-ba60-416f-86a5-ca6c96a1018a.png",
     page: "products/tee.html",
     // Paste a Stripe Payment Link (or any checkout URL) here to sell this item directly.
     checkoutUrl: "",
@@ -22,6 +23,7 @@ const PRODUCTS = {
     color: "Black",
     sizes: ["S", "M"],
     image: "assets/hoodie.svg",
+    photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025851_c77fda83-3c2f-4f22-bf61-9e7f96b7d4aa.png",
     page: "products/hoodie.html",
     checkoutUrl: "",
   },
@@ -136,7 +138,7 @@ function initCartPage() {
       const p = PRODUCTS[i.id];
       return `
         <div class="line">
-          <a href="${BASE}${p.page}"><img src="${BASE}${p.image}" alt="${p.name}" width="110" height="110"></a>
+          <a href="${BASE}${p.page}"><img src="${p.photo}" onerror="this.onerror=null;this.src='${BASE}${p.image}'" alt="${p.name}" width="110" height="110"></a>
           <div>
             <a class="line-title" href="${BASE}${p.page}">${p.name}</a>
             <div class="line-meta">${p.color} · Size ${i.size} · ${money(p.price)}</div>
