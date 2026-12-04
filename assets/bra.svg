@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING sports bra">
+  <defs>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".18" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="470" rx="150" ry="12" fill="#000" opacity=".08"/>
+  <!-- straps -->
+  <path d="M212 150 Q246 92 288 120 L288 150 Z" fill="#141414"/>
+  <path d="M388 150 Q354 92 312 120 L312 150 Z" fill="#141414"/>
+  <path d="M212 150 Q246 92 288 120" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+  <path d="M388 150 Q354 92 312 120" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+  <!-- body -->
+  <path d="M196 148 Q300 176 404 148 L410 352 Q406 400 300 404 Q194 400 190 352 Z" fill="#141414"/>
+  <path d="M196 148 Q300 176 404 148 L410 352 Q406 400 300 404 Q194 400 190 352 Z" fill="url(#shade)"/>
+  <!-- scoop neckline -->
+  <path d="M196 148 Q300 176 404 148" fill="none" stroke="#2a2a2a" stroke-width="5"/>
+  <path d="M206 160 Q300 188 394 160" fill="none" stroke="#2a2a2a" stroke-width="2" opacity=".7"/>
+  <!-- cup seam -->
+  <path d="M300 170 L300 300" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/>
+  <!-- elasticated underband -->
+  <path d="M190 352 Q300 382 410 352 L410 392 Q300 424 190 392 Z" fill="#0b0b0b"/>
+  <path d="M190 366 Q300 396 410 366" fill="none" stroke="#2f2f2f" stroke-width="2"/>
+  <path d="M190 380 Q300 410 410 380" fill="none" stroke="#2f2f2f" stroke-width="2"/>
+  <!-- print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 212) scale(.62)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="300" y="258" font-size="30" letter-spacing="1.5">FITNESS</text>
+    <text x="300" y="286" font-size="22" letter-spacing="7">IS</text>
+    <text x="300" y="322" font-size="36" letter-spacing="3">KING</text>
+  </g>
+</svg>

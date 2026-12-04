@@ -27,11 +27,24 @@ const PRODUCTS = {
     page: "products/hoodie.html",
     checkout: { M: "https://square.link/u/tnmqwRN6" },
   },
+  bra: {
+    id: "bra",
+    name: "Fitness Is King Sports Bra",
+    type: "Sports Bra",
+    price: 35.99,
+    color: "Black",
+    sizes: ["L"],
+    image: "assets/bra.svg",
+    photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261204_144452_5dcc11c4-0ac9-4f4d-bc2e-744ae8698c76.png",
+    page: "products/bra.html",
+    checkout: { L: "https://square.link/u/7fLl4EUB" },
+  },
 };
 
 
 const CART_KEY = "dpf_cart_v1";
 const BASE = document.body.dataset.base || "";
+const SIZE_NAMES = { S: "Small", M: "Medium", L: "Large", XL: "X-Large" };
 const money = (n) => "$" + n.toFixed(2);
 const linkFor = (id, size) => (PRODUCTS[id].checkout || {})[size] || "";
 
@@ -91,7 +104,7 @@ function initProductPage() {
     btn.addEventListener("click", () => {
       size = btn.dataset.size;
       root.querySelectorAll(".size-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      sizeLabel.textContent = size === "S" ? "Small" : "Medium";
+      sizeLabel.textContent = SIZE_NAMES[size] || size;
       hint.textContent = "";
       updateBuy();
     });
