@@ -31,7 +31,7 @@ const PRODUCTS = {
     id: "bra",
     name: "Fitness Is King Sports Bra",
     type: "Sports Bra",
-    price: 35.99,
+    price: 45.99,
     color: "Black",
     sizes: ["L"],
     image: "assets/bra.svg",
