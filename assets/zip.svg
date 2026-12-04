@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="White FITNESS IS KING zip-up hoodie">
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="548" rx="190" ry="14" fill="#000" opacity=".08"/>
+  <!-- body -->
+  <path d="M200 92 L250 70 L350 70 L400 92 L516 152 L472 256 L424 232 L426 536 Q300 548 174 536 L176 232 L128 256 L84 152 Z" fill="#fafafa" stroke="#dcdcd8" stroke-width="2"/>
+  <!-- hood -->
+  <path d="M250 70 Q300 36 350 70 Q330 116 300 118 Q270 116 250 70 Z" fill="#f2f2f0" stroke="#dcdcd8" stroke-width="2"/>
+  <!-- drawcords -->
+  <path d="M276 104 L270 176" stroke="#d8d8d4" stroke-width="4" fill="none"/>
+  <path d="M324 104 L330 176" stroke="#d8d8d4" stroke-width="4" fill="none"/>
+  <!-- zipper -->
+  <path d="M300 112 L300 528" stroke="#c9c9c5" stroke-width="5" fill="none"/>
+  <!-- pockets -->
+  <path d="M196 418 L236 400 L238 452 L198 452 Z" fill="none" stroke="#dcdcd8" stroke-width="2"/>
+  <path d="M404 418 L364 400 L362 452 L402 452 Z" fill="none" stroke="#dcdcd8" stroke-width="2"/>
+  <!-- cuffs and hem -->
+  <path d="M128 256 L84 152" stroke="#e2e2de" stroke-width="7" fill="none"/>
+  <path d="M472 256 L516 152" stroke="#e2e2de" stroke-width="7" fill="none"/>
+  <path d="M174 510 Q300 522 426 510" fill="none" stroke="#e2e2de" stroke-width="8"/>
+  <!-- print -->
+  <g fill="#111" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 206)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="300" y="266" font-size="44" letter-spacing="2">FITNESS</text>
+    <text x="300" y="308" font-size="34" letter-spacing="10">IS</text>
+    <text x="300" y="362" font-size="54" letter-spacing="4">KING</text>
+  </g>
+</svg>

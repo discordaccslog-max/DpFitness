@@ -39,6 +39,18 @@ const PRODUCTS = {
     page: "products/bra.html",
     checkout: { L: "https://square.link/u/7fLl4EUB" },
   },
+  zip: {
+    id: "zip",
+    name: "Fitness Is King Zip-Up",
+    type: "Zip-Up",
+    price: 58.99,
+    color: "White",
+    sizes: [],
+    image: "assets/zip.svg",
+    photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261204_144815_a9afa29c-7e07-47f2-9a66-acee6148aadb.png",
+    page: "products/zip.html",
+    checkout: { default: "https://square.link/u/7ACmCT1z" },
+  },
 };
 
 
@@ -46,7 +58,10 @@ const CART_KEY = "dpf_cart_v1";
 const BASE = document.body.dataset.base || "";
 const SIZE_NAMES = { S: "Small", M: "Medium", L: "Large", XL: "X-Large" };
 const money = (n) => "$" + n.toFixed(2);
-const linkFor = (id, size) => (PRODUCTS[id].checkout || {})[size] || "";
+const linkFor = (id, size) => {
+  const links = PRODUCTS[id].checkout || {};
+  return links[size] || links.default || "";
+};
 
 // ---- cart storage (wrapped: storage can be unavailable) ----
 let memoryCart = [];
@@ -96,6 +111,7 @@ function initProductPage() {
   const root = document.querySelector("[data-product]");
   if (!root) return;
   const p = PRODUCTS[root.dataset.product];
+  const needsSize = (p.sizes || []).length > 0;
   let size = null;
 
   const sizeLabel = root.querySelector("[data-size-label]");
@@ -112,14 +128,14 @@ function initProductPage() {
 
   const buyNow = root.querySelector("[data-buy]");
   function updateBuy() {
-    if (!size) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
+    if (needsSize && !size) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
     const url = linkFor(p.id, size);
     buyNow.disabled = !url;
     buyNow.textContent = url ? "Buy now — " + money(p.price) : "Size " + size + " checkout coming soon";
   }
   updateBuy();
   buyNow.addEventListener("click", () => {
-    if (!size) { hint.textContent = "Pick a size first."; return; }
+    if (needsSize && !size) { hint.textContent = "Pick a size first."; return; }
     const url = linkFor(p.id, size);
     if (url) window.location.href = url;
   });
@@ -131,10 +147,10 @@ function initProductPage() {
   qtyInput.addEventListener("change", () => (qtyInput.value = clamp(qtyInput.value)));
 
   root.querySelector("[data-add]").addEventListener("click", () => {
-    if (!size) { hint.textContent = "Pick a size first."; return; }
+    if (needsSize && !size) { hint.textContent = "Pick a size first."; return; }
     const qty = clamp(qtyInput.value);
     addToCart(p.id, size, qty);
-    toast(`Added ${qty} × ${p.name} (${size}) <a href="${BASE}cart.html">View cart</a>`);
+    toast(`Added ${qty} × ${p.name}${size ? " (" + size + ")" : ""} <a href="${BASE}cart.html">View cart</a>`);
   });
 
 }
@@ -159,7 +175,7 @@ function initCartPage() {
           <a href="${BASE}${p.page}"><img src="${p.photo}" onerror="this.onerror=null;this.src='${BASE}${p.image}'" alt="${p.name}" width="110" height="110"></a>
           <div>
             <a class="line-title" href="${BASE}${p.page}">${p.name}</a>
-            <div class="line-meta">${p.color} · Size ${i.size} · ${money(p.price)}</div>
+            <div class="line-meta">${p.color}${i.size ? " · Size " + i.size : ""} · ${money(p.price)}</div>
             <div class="line-actions">
               <div class="qty">
                 <button type="button" aria-label="Decrease" data-dec="${idx}">−</button>
@@ -206,7 +222,7 @@ function initCartPage() {
     document.querySelector("[data-pay-list]").innerHTML = items.map((i) => {
       const p = PRODUCTS[i.id];
       const url = linkFor(i.id, i.size);
-      const label = `${p.type} · Size ${i.size} × ${i.qty}`;
+      const label = `${p.type}${i.size ? " · Size " + i.size : ""} × ${i.qty}`;
       return url
         ? `<a class="btn btn-block" href="${url}">Pay for ${label}</a>`
         : `<button class="btn btn-block btn-outline" disabled>${label}: checkout coming soon</button>`;
