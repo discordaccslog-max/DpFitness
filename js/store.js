@@ -12,8 +12,9 @@ const PRODUCTS = {
     image: "assets/tee.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025852_da5fc1e3-ba60-416f-86a5-ca6c96a1018a.png",
     page: "products/tee.html",
-    // Square checkout link for each size. A size with no link shows "checkout coming soon".
-    checkout: { S: "https://square.link/u/oyAVxdvb" },
+    // Checkout link per size; `default` covers every size. A size with no
+    // link and no default shows "checkout coming soon".
+    checkout: { default: "https://whop.com/checkout/plan_pJFMJQ0iU2Ra8" },
   },
   hoodie: {
     id: "hoodie",
