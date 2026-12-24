@@ -12,9 +12,6 @@ const PRODUCTS = {
     image: "assets/tee.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025852_da5fc1e3-ba60-416f-86a5-ca6c96a1018a.png",
     page: "products/tee.html",
-    // Checkout link per size; `default` covers every size. A size with no
-    // link and no default shows "checkout coming soon".
-    checkout: {},
   },
   hoodie: {
     id: "hoodie",
@@ -26,7 +23,6 @@ const PRODUCTS = {
     image: "assets/hoodie.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261203_025851_c77fda83-3c2f-4f22-bf61-9e7f96b7d4aa.png",
     page: "products/hoodie.html",
-    checkout: { M: "https://square.link/u/tnmqwRN6" },
   },
   bra: {
     id: "bra",
@@ -38,7 +34,6 @@ const PRODUCTS = {
     image: "assets/bra.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261204_144452_5dcc11c4-0ac9-4f4d-bc2e-744ae8698c76.png",
     page: "products/bra.html",
-    checkout: { L: "https://square.link/u/7fLl4EUB" },
   },
   zip: {
     id: "zip",
@@ -50,7 +45,6 @@ const PRODUCTS = {
     image: "assets/zip.svg",
     photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZNktahxzQzqFCqNdvYuXeLq3m/hf_20261204_144815_a9afa29c-7e07-47f2-9a66-acee6148aadb.png",
     page: "products/zip.html",
-    checkout: { default: "https://square.link/u/7ACmCT1z" },
   },
   joggers: {
     id: "joggers",
@@ -61,7 +55,6 @@ const PRODUCTS = {
     sizes: ["S", "M", "L"],
     image: "assets/joggers.svg",
     page: "products/joggers.html",
-    checkout: {},
   },
   trackjacket: {
     id: "trackjacket",
@@ -72,7 +65,6 @@ const PRODUCTS = {
     sizes: ["S", "M", "L"],
     image: "assets/track-jacket.svg",
     page: "products/track-jacket.html",
-    checkout: {},
   },
   crewneck: {
     id: "crewneck",
@@ -83,7 +75,6 @@ const PRODUCTS = {
     sizes: ["S", "M", "L"],
     image: "assets/crewneck.svg",
     page: "products/crewneck.html",
-    checkout: {},
   },
   windbreaker: {
     id: "windbreaker",
@@ -94,7 +85,6 @@ const PRODUCTS = {
     sizes: ["M", "L", "XL"],
     image: "assets/windbreaker.svg",
     page: "products/windbreaker.html",
-    checkout: {},
   },
   duffel: {
     id: "duffel",
@@ -105,7 +95,6 @@ const PRODUCTS = {
     sizes: [],
     image: "assets/duffel.svg",
     page: "products/duffel.html",
-    checkout: {},
   },
 };
 
@@ -127,11 +116,6 @@ const SIZE_NAMES = { S: "Small", M: "Medium", L: "Large", XL: "X-Large" };
 const money = (n) => "$" + n.toFixed(2);
 // Products without a photo show their drawn art instead.
 const imgFor = (p) => p.photo || BASE + p.image;
-const hasAnyLink = (id) => Object.values(PRODUCTS[id].checkout || {}).some(Boolean);
-const linkFor = (id, size) => {
-  const links = PRODUCTS[id].checkout || {};
-  return links[size] || links.default || "";
-};
 
 // ---- cart storage (wrapped: storage can be unavailable) ----
 let memoryCart = [];
@@ -213,27 +197,16 @@ function initProductPage() {
   const qtyInput = root.querySelector("[data-qty]");
   const clamp = (v) => Math.max(1, Math.min(10, parseInt(v, 10) || 1));
   const buyNow = root.querySelector("[data-buy]");
-  // Products with a Square link pay there directly; the rest go through
-  // the site checkout, whose card step is a placeholder for now.
-  const onSquare = hasAnyLink(p.id);
+  // Every product goes through the site checkout, whose card step is a
+  // placeholder until card payments are connected.
   const secure = root.querySelector("[data-secure]");
-  if (secure) secure.textContent = onSquare ? "Secure checkout by Square" : "Card checkout coming soon";
-  function updateBuy() {
-    if (!onSquare || (needsSize && !size)) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
-    const url = linkFor(p.id, size);
-    buyNow.disabled = !url;
-    buyNow.textContent = url ? "Buy now — " + money(p.price) : "Size " + size + " checkout coming soon";
-  }
+  if (secure) secure.textContent = "Card checkout coming soon";
+  function updateBuy() { buyNow.textContent = "Buy now — " + money(p.price); }
   updateBuy();
   buyNow.addEventListener("click", () => {
     if (needsSize && !size) { hint.textContent = "Pick a size first."; return; }
-    if (!onSquare) {
-      addToCart(p.id, size, clamp(qtyInput.value));
-      window.location.href = BASE + "checkout.html";
-      return;
-    }
-    const url = linkFor(p.id, size);
-    if (url) window.location.href = url;
+    addToCart(p.id, size, clamp(qtyInput.value));
+    window.location.href = BASE + "checkout.html";
   });
 
   root.querySelector("[data-minus]").addEventListener("click", () => (qtyInput.value = clamp(+qtyInput.value - 1)));
@@ -344,16 +317,6 @@ function initCheckoutPage() {
   $("[data-co-total]").textContent = money(subtotal);
   $("[data-pay-total]").textContent = money(subtotal);
   $("[data-https]").hidden = window.location.protocol !== "https:";
-
-  // express: items that already have a working Square link
-  const express = items.filter((i) => linkFor(i.id, i.size));
-  if (express.length) {
-    $("[data-express]").hidden = false;
-    $("[data-express-list]").innerHTML = express.map((i) => {
-      const p = PRODUCTS[i.id];
-      return `<a class="btn btn-block" href="${linkFor(i.id, i.size)}">Pay for ${p.type}${i.size ? " · Size " + i.size : ""} × ${i.qty} on Square</a>`;
-    }).join("");
-  }
 
   // steps
   const STEPS = [["contact", "Contact"], ["shipping", "Shipping"], ["payment", "Payment"]];
