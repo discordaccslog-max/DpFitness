@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="White FITNESS IS KING crewneck sweatshirt">
+  <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>
+  <rect width="600" height="600" fill="#dcdcd8"/>
+  <ellipse cx="300" cy="556" rx="200" ry="14" fill="#000" opacity=".08"/>
+  <path d="M198 96 L252 78 Q300 112 348 78 L402 96 L506 172 L544 466 L490 478 L456 288 L452 528 Q300 540 148 528 L144 288 L110 478 L56 466 L94 172 Z" fill="#fafaf8"/>
+  <path d="M198 96 L252 78 Q300 112 348 78 L402 96 L506 172 L544 466 L490 478 L456 288 L452 528 Q300 540 148 528 L144 288 L110 478 L56 466 L94 172 Z" fill="url(#shade)"/>
+  <!-- ribbed collar -->
+  <path d="M252 78 Q300 112 348 78 L336 70 Q300 98 264 70 Z" fill="#e6e6e2"/>
+  <path d="M258 80 Q300 112 342 80" fill="none" stroke="#cfcfca" stroke-width="3"/>
+  <!-- seams -->
+  <path d="M144 288 Q150 200 198 96 M456 288 Q450 200 402 96" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+  <!-- ribbed hem + cuffs -->
+  <path d="M148 528 Q300 540 452 528 L452 556 Q300 568 148 556 Z" fill="#e6e6e2"/>
+  <path d="M56 466 L110 478 L106 504 L52 492 Z M544 466 L490 478 L494 504 L548 492 Z" fill="#e6e6e2"/>
+  <!-- print -->
+  <g fill="#141414" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 196)" d="M-22 10 L-22 -7 L-11 2 L0 -12 L11 2 L22 -7 L22 10 Z"/>
+    <text x="300" y="252" font-size="42" letter-spacing="2">FITNESS</text>
+    <text x="300" y="288" font-size="28" letter-spacing="9">IS</text>
+    <text x="300" y="340" font-size="50" letter-spacing="4">KING</text>
+  </g>
+</svg>

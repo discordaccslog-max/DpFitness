@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING duffel bag">
+  <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="476" rx="240" ry="16" fill="#000" opacity=".1"/>
+  <!-- shoulder strap -->
+  <path d="M96 290 Q300 40 504 290" fill="none" stroke="#0a0a0a" stroke-width="14"/>
+  <!-- handles -->
+  <path d="M236 232 Q240 150 300 148 Q360 150 364 232" fill="none" stroke="#0e0e0e" stroke-width="16" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M110 250 Q110 222 140 222 L460 222 Q490 222 490 250 L504 444 Q504 468 478 468 L122 468 Q96 468 96 444 Z" fill="#141414"/>
+  <path d="M110 250 Q110 222 140 222 L460 222 Q490 222 490 250 L504 444 Q504 468 478 468 L122 468 Q96 468 96 444 Z" fill="url(#shade)"/>
+  <!-- zip track -->
+  <path d="M130 240 L470 240" stroke="#050505" stroke-width="6"/>
+  <path d="M130 240 L470 240" stroke="#7a7a76" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <rect x="440" y="232" width="20" height="14" rx="3" fill="#c9c9c4"/>
+  <!-- end panels + base -->
+  <path d="M104 262 Q92 356 104 456 M496 262 Q508 356 496 456" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M100 430 L500 430" stroke="#0a0a0a" stroke-width="4"/>
+  <!-- print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 300) scale(.9)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="300" y="356" font-size="34" letter-spacing="3">FITNESS IS KING</text>
+    <text x="300" y="392" font-size="16" letter-spacing="8" font-family="Arial, Helvetica, sans-serif" font-weight="700">DPFITNESS</text>
+  </g>
+</svg>
