@@ -14,7 +14,7 @@ const PRODUCTS = {
     page: "products/tee.html",
     // Checkout link per size; `default` covers every size. A size with no
     // link and no default shows "checkout coming soon".
-    checkout: { default: "https://whop.com/checkout/plan_pJFMJQ0iU2Ra8" },
+    checkout: {},
   },
   hoodie: {
     id: "hoodie",
@@ -52,6 +52,61 @@ const PRODUCTS = {
     page: "products/zip.html",
     checkout: { default: "https://square.link/u/7ACmCT1z" },
   },
+  joggers: {
+    id: "joggers",
+    name: "Fitness Is King Joggers",
+    type: "Joggers",
+    price: 95.99,
+    color: "Black",
+    sizes: ["S", "M", "L"],
+    image: "assets/joggers.svg",
+    page: "products/joggers.html",
+    checkout: {},
+  },
+  trackjacket: {
+    id: "trackjacket",
+    name: "Fitness Is King Track Jacket",
+    type: "Track Jacket",
+    price: 63.99,
+    color: "Black",
+    sizes: ["S", "M", "L"],
+    image: "assets/track-jacket.svg",
+    page: "products/track-jacket.html",
+    checkout: {},
+  },
+  crewneck: {
+    id: "crewneck",
+    name: "Fitness Is King Crewneck",
+    type: "Crewneck",
+    price: 78.99,
+    color: "White",
+    sizes: ["S", "M", "L"],
+    image: "assets/crewneck.svg",
+    page: "products/crewneck.html",
+    checkout: {},
+  },
+  windbreaker: {
+    id: "windbreaker",
+    name: "Fitness Is King Windbreaker",
+    type: "Windbreaker",
+    price: 116.99,
+    color: "Black",
+    sizes: ["M", "L", "XL"],
+    image: "assets/windbreaker.svg",
+    page: "products/windbreaker.html",
+    checkout: {},
+  },
+  duffel: {
+    id: "duffel",
+    name: "Fitness Is King Duffel Bag",
+    type: "Duffel Bag",
+    price: 100.99,
+    color: "Black",
+    sizes: [],
+    image: "assets/duffel.svg",
+    page: "products/duffel.html",
+    checkout: {},
+  },
 };
 
 
@@ -59,6 +114,9 @@ const CART_KEY = "dpf_cart_v1";
 const BASE = document.body.dataset.base || "";
 const SIZE_NAMES = { S: "Small", M: "Medium", L: "Large", XL: "X-Large" };
 const money = (n) => "$" + n.toFixed(2);
+// Products without a photo show their drawn art instead.
+const imgFor = (p) => p.photo || BASE + p.image;
+const hasAnyLink = (id) => Object.values(PRODUCTS[id].checkout || {}).some(Boolean);
 const linkFor = (id, size) => {
   const links = PRODUCTS[id].checkout || {};
   return links[size] || links.default || "";
@@ -129,6 +187,7 @@ function initProductPage() {
 
   const buyNow = root.querySelector("[data-buy]");
   function updateBuy() {
+    if (!hasAnyLink(p.id)) { buyNow.disabled = true; buyNow.textContent = "Checkout coming soon"; return; }
     if (needsSize && !size) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
     const url = linkFor(p.id, size);
     buyNow.disabled = !url;
@@ -173,7 +232,7 @@ function initCartPage() {
       const p = PRODUCTS[i.id];
       return `
         <div class="line">
-          <a href="${BASE}${p.page}"><img src="${p.photo}" onerror="this.onerror=null;this.src='${BASE}${p.image}'" alt="${p.name}" width="110" height="110"></a>
+          <a href="${BASE}${p.page}"><img src="${imgFor(p)}" onerror="this.onerror=null;this.src='${BASE}${p.image}'" alt="${p.name}" width="110" height="110"></a>
           <div>
             <a class="line-title" href="${BASE}${p.page}">${p.name}</a>
             <div class="line-meta">${p.color}${i.size ? " · Size " + i.size : ""} · ${money(p.price)}</div>

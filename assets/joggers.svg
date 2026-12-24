@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING joggers">
+  <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="560" rx="170" ry="12" fill="#000" opacity=".08"/>
+  <!-- legs -->
+  <path d="M196 96 L404 96 L420 300 L398 512 L316 512 L300 250 L284 512 L202 512 L180 300 Z" fill="#141414"/>
+  <path d="M196 96 L404 96 L420 300 L398 512 L316 512 L300 250 L284 512 L202 512 L180 300 Z" fill="url(#shade)"/>
+  <!-- waistband -->
+  <path d="M192 62 L408 62 L404 98 L196 98 Z" fill="#0a0a0a"/>
+  <path d="M196 74 L404 74 M196 86 L404 86" stroke="#1c1c1c" stroke-width="2"/>
+  <path d="M292 98 Q286 140 280 160 M308 98 Q314 140 320 160" fill="none" stroke="#d8d8d4" stroke-width="5" stroke-linecap="round"/>
+  <!-- cuffs -->
+  <path d="M202 512 L284 512 L282 548 L206 548 Z M316 512 L398 512 L394 548 L318 548 Z" fill="#0a0a0a"/>
+  <!-- pockets + inseam -->
+  <path d="M200 112 Q222 160 214 200 M400 112 Q378 160 386 200" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M300 250 L300 150" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <!-- print down the leg -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(238 212) scale(.6)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text transform="translate(246 360) rotate(-90)" font-size="26" letter-spacing="3">FITNESS IS KING</text>
+  </g>
+</svg>

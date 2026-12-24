@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING track jacket">
+  <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="556" rx="200" ry="14" fill="#000" opacity=".08"/>
+  <path d="M190 112 Q300 96 410 112 L506 180 L544 468 L490 480 L456 290 L452 530 Q300 542 148 530 L144 290 L110 480 L56 468 L94 180 Z" fill="#141414"/>
+  <path d="M190 112 Q300 96 410 112 L506 180 L544 468 L490 480 L456 290 L452 530 Q300 542 148 530 L144 290 L110 480 L56 468 L94 180 Z" fill="url(#shade)"/>
+  <!-- stand collar -->
+  <path d="M236 70 L364 70 L370 118 Q300 132 230 118 Z" fill="#0a0a0a"/>
+  <!-- sleeve stripes -->
+  <path d="M100 182 L64 466 M114 186 L78 470" stroke="#f4f4f2" stroke-width="7"/>
+  <path d="M500 182 L536 466 M486 186 L522 470" stroke="#f4f4f2" stroke-width="7"/>
+  <!-- zip -->
+  <path d="M300 70 L300 534" stroke="#0a0a0a" stroke-width="8"/>
+  <path d="M300 70 L300 534" stroke="#9a9a96" stroke-width="2" stroke-dasharray="3 4"/>
+  <rect x="294" y="122" width="12" height="22" rx="2" fill="#c9c9c4"/>
+  <!-- hem + cuffs -->
+  <path d="M148 530 Q300 542 452 530 L452 556 Q300 568 148 556 Z" fill="#0a0a0a"/>
+  <path d="M56 468 L110 480 L107 500 L53 488 Z M544 468 L490 480 L493 500 L547 488 Z" fill="#0a0a0a"/>
+  <!-- pockets -->
+  <path d="M190 390 L230 470 M410 390 L370 470" stroke="#050505" stroke-width="4"/>
+  <!-- left-chest print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(372 186) scale(.7)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="372" y="222" font-size="17" letter-spacing="2">FITNESS</text>
+    <text x="372" y="244" font-size="17" letter-spacing="2">IS KING</text>
+  </g>
+</svg>

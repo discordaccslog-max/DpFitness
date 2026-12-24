@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Black FITNESS IS KING windbreaker">
+  <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+  <rect width="600" height="600" fill="#ececea"/>
+  <ellipse cx="300" cy="558" rx="205" ry="14" fill="#000" opacity=".08"/>
+  <!-- hood -->
+  <path d="M214 156 Q204 62 300 52 Q396 62 386 156 Q300 190 214 156 Z" fill="#1b1b1d"/>
+  <!-- body -->
+  <path d="M178 146 Q300 124 422 146 L514 212 L550 476 L494 488 L458 304 L454 538 Q300 552 146 538 L142 304 L106 488 L50 476 L86 212 Z" fill="#18181a"/>
+  <!-- colour-block panel -->
+  <path d="M146 400 Q300 420 454 400 L454 538 Q300 552 146 538 Z" fill="#0b0b0c"/>
+  <path d="M178 146 Q300 124 422 146 L514 212 L550 476 L494 488 L458 304 L454 538 Q300 552 146 538 L142 304 L106 488 L50 476 L86 212 Z" fill="url(#shade)"/>
+  <!-- nylon creases -->
+  <path d="M190 250 Q210 300 196 360 M410 250 Q390 300 404 360 M80 300 Q100 330 92 380 M520 300 Q500 330 508 380" fill="none" stroke="#2c2c30" stroke-width="3"/>
+  <!-- hood opening + half zip -->
+  <path d="M242 150 Q248 96 300 90 Q352 96 358 150 Q300 176 242 150 Z" fill="#060607"/>
+  <path d="M300 168 L300 290" stroke="#060607" stroke-width="7"/>
+  <rect x="294" y="284" width="12" height="22" rx="2" fill="#c9c9c4"/>
+  <!-- cuffs + hem -->
+  <path d="M50 476 L106 488 L103 508 L47 496 Z M550 476 L494 488 L497 508 L553 496 Z" fill="#060607"/>
+  <path d="M146 538 Q300 552 454 538 L454 560 Q300 574 146 560 Z" fill="#060607"/>
+  <!-- print -->
+  <g fill="#f4f4f2" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <path transform="translate(300 330) scale(.8)" d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/>
+    <text x="300" y="380" font-size="28" letter-spacing="3">FITNESS IS KING</text>
+  </g>
+</svg>
