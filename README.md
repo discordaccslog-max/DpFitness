@@ -29,14 +29,23 @@ python3 -m http.server 8000
 index.html          home page + product grid
 products/*.html     one page per listing
 cart.html           cart (saved in the browser with localStorage)
+checkout.html       secure checkout: contact, shipping, placeholder card payment
 js/store.js         product catalog, cart and page logic
 css/style.css       styles
 assets/             product art, favicon
 ```
 
-## Payments (Square)
+## Checkout
 
-Checkout goes through Square payment links, set per product and size in the `checkout` field of each entry in `js/store.js`:
+The cart's **Secure checkout** button opens `checkout.html`, a three-step checkout: contact, shipping, then payment.
+
+The payment step is a **placeholder**: the card fields are switched off, nothing can be typed into them, and a notice says card checkout is coming soon. No card details are collected or sent anywhere. When a card processor is connected, replace these fields with the processor's own hosted card fields instead of switching them on.
+
+Card brand logos (Visa, Mastercard, American Express, Discover) show in every page footer, under the buttons on each product page, in the cart summary and throughout the checkout. The list is `CARD_BRANDS` in `js/store.js`; each entry uses `assets/cards/<key>.svg`. Keep it to the brands your processor accepts.
+
+## Square links
+
+Products that have a Square payment link still sell through Square. Their **Buy now** button opens the link directly, and in the checkout they appear in an **Express checkout** box at the top of the first step. Links are set in the `checkout` field of each product in `js/store.js`:
 
 ```js
 checkout: { M: "https://square.link/u/tnmqwRN6" },        // one link per size
@@ -44,9 +53,7 @@ checkout: { default: "https://square.link/u/7ACmCT1z" },  // one link for every 
 checkout: {},                                              // no link yet
 ```
 
-A product with no link shows a disabled "Checkout coming soon" button; it can still be added to the cart. A size with no link (when other sizes have one) shows "checkout coming soon" for that size. The tee and the five newest listings have no link yet: create a Square payment link for each and paste it in.
-
-Each product page has a **Buy now** button that opens the Square link for the selected size. The cart checks out one item at a time, since each Square link covers a single item.
+Products with no link (the tee and the five newest listings) have a **Buy now** button that adds the item and opens the site checkout.
 
 The newest five listings use the drawn art in `assets/` as their picture. To use a photo instead, add a `photo` URL to the product in `js/store.js` and swap the `<img>` on its page and card.
 

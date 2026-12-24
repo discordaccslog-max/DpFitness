@@ -110,6 +110,17 @@ const PRODUCTS = {
 };
 
 
+// Card brands shown as "We accept" marks. Each key needs
+// assets/cards/<key>.svg. Once card payments are connected, keep this
+// list to the brands the provider accepts.
+const CARD_BRANDS = [
+  { key: "visa", name: "Visa" },
+  { key: "mastercard", name: "Mastercard" },
+  { key: "amex", name: "American Express" },
+  { key: "discover", name: "Discover" },
+];
+const FREE_SHIPPING_OVER = 75;
+
 const CART_KEY = "dpf_cart_v1";
 const BASE = document.body.dataset.base || "";
 const SIZE_NAMES = { S: "Small", M: "Medium", L: "Large", XL: "X-Large" };
@@ -150,6 +161,20 @@ function updateCount() {
   document.querySelectorAll("[data-cart-count]").forEach((el) => (el.textContent = cartQty()));
 }
 
+// ---- card brand marks ----
+function cardBrandsHTML(extra) {
+  const names = CARD_BRANDS.map((b) => b.name).join(", ");
+  return `<ul class="card-brands${extra ? " " + extra : ""}" aria-label="Cards we accept: ${names}">` +
+    CARD_BRANDS.map((b) =>
+      `<li><img src="${BASE}assets/cards/${b.key}.svg" alt="${b.name}" title="${b.name}" width="38" height="24"></li>`
+    ).join("") + "</ul>";
+}
+function fillCardBrands() {
+  document.querySelectorAll("[data-card-brands]").forEach((el) => {
+    el.innerHTML = cardBrandsHTML(el.dataset.cardBrands);
+  });
+}
+
 // ---- toast ----
 function toast(html) {
   let el = document.querySelector(".toast");
@@ -185,10 +210,16 @@ function initProductPage() {
     });
   });
 
+  const qtyInput = root.querySelector("[data-qty]");
+  const clamp = (v) => Math.max(1, Math.min(10, parseInt(v, 10) || 1));
   const buyNow = root.querySelector("[data-buy]");
+  // Products with a Square link pay there directly; the rest go through
+  // the site checkout, whose card step is a placeholder for now.
+  const onSquare = hasAnyLink(p.id);
+  const secure = root.querySelector("[data-secure]");
+  if (secure) secure.textContent = onSquare ? "Secure checkout by Square" : "Card checkout coming soon";
   function updateBuy() {
-    if (!hasAnyLink(p.id)) { buyNow.disabled = true; buyNow.textContent = "Checkout coming soon"; return; }
-    if (needsSize && !size) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
+    if (!onSquare || (needsSize && !size)) { buyNow.textContent = "Buy now — " + money(p.price); buyNow.disabled = false; return; }
     const url = linkFor(p.id, size);
     buyNow.disabled = !url;
     buyNow.textContent = url ? "Buy now — " + money(p.price) : "Size " + size + " checkout coming soon";
@@ -196,12 +227,15 @@ function initProductPage() {
   updateBuy();
   buyNow.addEventListener("click", () => {
     if (needsSize && !size) { hint.textContent = "Pick a size first."; return; }
+    if (!onSquare) {
+      addToCart(p.id, size, clamp(qtyInput.value));
+      window.location.href = BASE + "checkout.html";
+      return;
+    }
     const url = linkFor(p.id, size);
     if (url) window.location.href = url;
   });
 
-  const qtyInput = root.querySelector("[data-qty]");
-  const clamp = (v) => Math.max(1, Math.min(10, parseInt(v, 10) || 1));
   root.querySelector("[data-minus]").addEventListener("click", () => (qtyInput.value = clamp(+qtyInput.value - 1)));
   root.querySelector("[data-plus]").addEventListener("click", () => (qtyInput.value = clamp(+qtyInput.value + 1)));
   qtyInput.addEventListener("change", () => (qtyInput.value = clamp(qtyInput.value)));
@@ -274,30 +308,106 @@ function initCartPage() {
   });
 
   document.querySelector("[data-checkout]").addEventListener("click", () => {
-    const items = readCart();
-    if (items.length === 1 && items[0].qty === 1 && linkFor(items[0].id, items[0].size)) {
-      window.location.href = linkFor(items[0].id, items[0].size);
-      return;
-    }
-    document.querySelector("[data-pay-list]").innerHTML = items.map((i) => {
-      const p = PRODUCTS[i.id];
-      const url = linkFor(i.id, i.size);
-      const label = `${p.type}${i.size ? " · Size " + i.size : ""} × ${i.qty}`;
-      return url
-        ? `<a class="btn btn-block" href="${url}">Pay for ${label}</a>`
-        : `<button class="btn btn-block btn-outline" disabled>${label}: checkout coming soon</button>`;
-    }).join("");
-    document.querySelector("[data-modal]").classList.add("open");
+    window.location.href = BASE + "checkout.html";
   });
-  document.querySelectorAll("[data-close]").forEach((b) =>
-    b.addEventListener("click", () => document.querySelector("[data-modal]").classList.remove("open"))
-  );
 
   render();
 }
 
+
+// ---- checkout page (card step is a placeholder) ----
+function initCheckoutPage() {
+  const root = document.querySelector("[data-checkout-page]");
+  if (!root) return;
+  const $ = (sel) => root.querySelector(sel);
+  const items = readCart();
+
+  if (items.length === 0) {
+    root.querySelectorAll(":scope > div:first-child, :scope > .summary").forEach((el) => (el.hidden = true));
+    $("[data-co-empty]").hidden = false;
+    return;
+  }
+
+  // summary
+  const subtotal = items.reduce((s, i) => s + PRODUCTS[i.id].price * i.qty, 0);
+  const freeShip = subtotal >= FREE_SHIPPING_OVER;
+  $("[data-co-lines]").innerHTML = items.map((i) => {
+    const p = PRODUCTS[i.id];
+    return `<div class="co-line">
+      <img src="${imgFor(p)}" onerror="this.onerror=null;this.src='${BASE}${p.image}'" alt="${p.name}" width="56" height="56">
+      <div><div class="co-name">${p.name}</div><div class="co-meta">${i.size ? "Size " + i.size + " · " : ""}Qty ${i.qty}</div></div>
+      <div class="co-price">${money(p.price * i.qty)}</div>
+    </div>`;
+  }).join("");
+  $("[data-co-subtotal]").textContent = money(subtotal);
+  $("[data-co-shipping]").textContent = freeShip ? "Free" : "Calculated at payment";
+  $("[data-co-total]").textContent = money(subtotal);
+  $("[data-pay-total]").textContent = money(subtotal);
+  $("[data-https]").hidden = window.location.protocol !== "https:";
+
+  // express: items that already have a working Square link
+  const express = items.filter((i) => linkFor(i.id, i.size));
+  if (express.length) {
+    $("[data-express]").hidden = false;
+    $("[data-express-list]").innerHTML = express.map((i) => {
+      const p = PRODUCTS[i.id];
+      return `<a class="btn btn-block" href="${linkFor(i.id, i.size)}">Pay for ${p.type}${i.size ? " · Size " + i.size : ""} × ${i.qty} on Square</a>`;
+    }).join("");
+  }
+
+  // steps
+  const STEPS = [["contact", "Contact"], ["shipping", "Shipping"], ["payment", "Payment"]];
+  let current = "contact";
+  const nav = $("[data-steps]");
+  function show(key) {
+    current = key;
+    root.querySelectorAll("[data-step]").forEach((el) => (el.hidden = el.dataset.step !== key));
+    const at = STEPS.findIndex((s) => s[0] === key);
+    nav.innerHTML = STEPS.map((s, n) =>
+      `<span class="step${n === at ? " active" : n < at ? " done" : ""}"><b>${n + 1}</b>${s[1]}</span>`
+    ).join("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setError(input, msg) {
+    const field = input.closest(".field");
+    const old = field.querySelector(".err");
+    if (old) old.remove();
+    if (msg) {
+      input.setAttribute("aria-invalid", "true");
+      const e = document.createElement("span");
+      e.className = "err";
+      e.textContent = msg;
+      field.appendChild(e);
+    } else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  function validate(step) {
+    const panel = root.querySelector(`[data-step="${step}"]`);
+    let ok = true;
+    panel.querySelectorAll("input[required], select[required]").forEach((el) => {
+      const v = el.value.trim();
+      let msg = v ? "" : "This field is required.";
+      if (!msg && el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Enter a valid email address.";
+      if (!msg && el.type === "tel" && v.replace(/\D/g, "").length < 7) msg = "Enter a valid phone number.";
+      ok = setError(el, msg) && ok;
+    });
+    return ok;
+  }
+
+  root.addEventListener("click", (e) => {
+    const next = e.target.dataset && e.target.dataset.next;
+    const back = e.target.dataset && e.target.dataset.back;
+    if (next && validate(current)) show(next);
+    if (back) show(back);
+  });
+  show("contact");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   updateCount();
+  fillCardBrands();
+  initCheckoutPage();
   initProductPage();
   initCartPage();
   const y = document.querySelector("[data-year]");
