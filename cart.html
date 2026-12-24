@@ -35,8 +35,9 @@
         <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
         <div class="summary-row total"><span>Total</span><span data-total>$0.00</span></div>
         <p class="note">Free shipping on orders over $75. Taxes calculated at checkout.</p>
-        <button type="button" class="btn btn-block" data-checkout>Checkout</button>
+        <button type="button" class="btn btn-block" data-checkout><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1zm2 5H6V4.5a2 2 0 1 1 4 0V6zm-2 3a1.25 1.25 0 0 1 .75 2.25V12.5h-1.5v-1.25A1.25 1.25 0 0 1 8 9z"/></svg>Secure checkout</button>
         <a class="btn btn-block btn-outline" style="margin-top:10px" href="index.html#shop">Keep shopping</a>
+        <div class="summary-pay" data-card-brands></div>
       </aside>
 
       <div class="empty" data-empty hidden>
@@ -46,20 +47,12 @@
     </section>
   </main>
 
-  <div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <div class="modal-card">
-      <h3 id="m-title">Checkout</h3>
-      <p>Each item checks out separately on Square. Check the quantity on the Square page before you pay.</p>
-      <div class="pay-list" data-pay-list></div>
-      <button type="button" class="btn btn-block btn-outline" style="margin-top:10px" data-close>Back to cart</button>
-    </div>
-  </div>
-
   <footer class="footer">
     <div class="footer-inner">
       <a class="logo" href="index.html">DpFitness</a>
       <div>© <span data-year></span> DpFitness. Fitness is king.</div>
     </div>
+    <div class="footer-pay"><span>We accept</span><div data-card-brands></div></div>
   </footer>
   <script src="js/store.js"></script>
 </body>

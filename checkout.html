@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Checkout — DpFitness</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-base="">
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html"><svg viewBox="-28 -16 56 30" aria-hidden="true"><path d="M-26 12 L-26 -8 L-13 3 L0 -14 L13 3 L26 -8 L26 12 Z"/></svg>DpFitness</a>
+      <div class="secure-head">
+        <span class="secure-badge"><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1zm2 5H6V4.5a2 2 0 1 1 4 0V6zm-2 3a1.25 1.25 0 0 1 .75 2.25V12.5h-1.5v-1.25A1.25 1.25 0 0 1 8 9z"/></svg>Secure checkout</span>
+        <a class="back-link hide-sm" href="cart.html">&larr; Back to cart</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="checkout" data-checkout-page>
+      <div>
+        <h1>Checkout</h1>
+        <nav class="steps" data-steps aria-label="Checkout progress"></nav>
+
+        <!-- 1. Contact -->
+        <div class="panel" data-step="contact">
+          <div class="express" data-express hidden>
+            <div class="panel-label">Express checkout</div>
+            <p class="panel-sub">These items can be paid for now on Square. Check the quantity on the Square page before you pay.</p>
+            <div class="pay-list" data-express-list></div>
+          </div>
+
+          <div class="accepted">
+            <span class="panel-label">Accepted cards</span>
+            <div data-card-brands></div>
+          </div>
+
+          <h2>Contact</h2>
+          <p class="panel-sub">For your order confirmation and tracking.</p>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span>for delivery questions</span></label>
+            <input type="tel" id="phone" autocomplete="tel" required>
+          </div>
+          <div class="actions">
+            <a class="btn btn-outline" href="cart.html">Back to cart</a>
+            <button type="button" class="btn" data-next="shipping">Continue to shipping</button>
+          </div>
+        </div>
+
+        <!-- 2. Shipping -->
+        <div class="panel" data-step="shipping" hidden>
+          <h2>Shipping address</h2>
+          <p class="panel-sub">Where your order should be delivered.</p>
+          <div class="row">
+            <div class="field"><label for="first">First name</label><input type="text" id="first" autocomplete="given-name" required></div>
+            <div class="field"><label for="last">Last name</label><input type="text" id="last" autocomplete="family-name" required></div>
+          </div>
+          <div class="field"><label for="line1">Address</label><input type="text" id="line1" autocomplete="address-line1" required></div>
+          <div class="field"><label for="line2">Apartment, suite, unit <span>optional</span></label><input type="text" id="line2" autocomplete="address-line2"></div>
+          <div class="row row-3">
+            <div class="field"><label for="city">City</label><input type="text" id="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="state">State</label><input type="text" id="state" autocomplete="address-level1" required></div>
+            <div class="field"><label for="zip">ZIP code</label><input type="text" id="zip" autocomplete="postal-code" required></div>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" autocomplete="country" required>
+              <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-outline" data-back="contact">Back</button>
+            <button type="button" class="btn" data-next="payment">Continue to payment</button>
+          </div>
+        </div>
+
+        <!-- 3. Payment (placeholder) -->
+        <div class="panel" data-step="payment" hidden>
+          <h2>Payment</h2>
+          <p class="panel-sub">Final step.</p>
+
+          <div class="accepted">
+            <span class="panel-label">Accepted cards</span>
+            <div data-card-brands></div>
+          </div>
+
+          <div class="pending">
+            <h3>Card checkout coming soon</h3>
+            <p>The card fields below are <strong>placeholders</strong>. They are switched off, nothing can be typed into them, and no payment can be taken.</p>
+            <p>Your details stay in this browser. Nothing has been sent to us and nothing has been charged.</p>
+          </div>
+
+          <fieldset class="card-form" disabled>
+            <legend>Card details <span class="tag-ph">Placeholder</span></legend>
+            <div class="field"><label for="card-name">Name on card</label><input type="text" id="card-name" placeholder="Name as printed on the card" autocomplete="off" disabled></div>
+            <div class="field">
+              <label for="card-number">Card number</label>
+              <div class="card-number">
+                <input type="text" id="card-number" placeholder="0000 0000 0000 0000" autocomplete="off" inputmode="none" disabled>
+                <div data-card-brands="mini" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="row row-3">
+              <div class="field"><label for="card-exp">Expiry</label><input type="text" id="card-exp" placeholder="MM / YY" autocomplete="off" inputmode="none" disabled></div>
+              <div class="field"><label for="card-cvc">Security code</label><input type="text" id="card-cvc" placeholder="CVC" autocomplete="off" inputmode="none" disabled></div>
+              <div class="field"><label for="card-zip">ZIP</label><input type="text" id="card-zip" placeholder="ZIP" autocomplete="off" inputmode="none" disabled></div>
+            </div>
+            <button type="button" class="btn btn-block" disabled>Pay <span data-pay-total></span></button>
+          </fieldset>
+          <p class="fine">These inputs are disabled placeholders that lay out the page. Do not enter real card details anywhere on this site until card payments are connected and this notice is gone.</p>
+
+          <div class="actions">
+            <button type="button" class="btn btn-outline" data-back="shipping">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div data-co-lines></div>
+        <div class="summary-row"><span>Subtotal</span><span data-co-subtotal>$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span data-co-shipping>—</span></div>
+        <div class="summary-row"><span>Taxes</span><span class="muted">Calculated at payment</span></div>
+        <div class="summary-row total"><span>Total</span><span data-co-total>$0.00</span></div>
+        <div class="secure-box">
+          <p class="secure-title"><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1zm2 5H6V4.5a2 2 0 1 1 4 0V6zm-2 3a1.25 1.25 0 0 1 .75 2.25V12.5h-1.5v-1.25A1.25 1.25 0 0 1 8 9z"/></svg>Secure checkout</p>
+          <ul class="secure-points">
+            <li data-https hidden>This page is served over an encrypted (HTTPS) connection.</li>
+            <li>Free shipping on orders over $75.</li>
+            <li>Unworn items can be returned or exchanged within 30 days.</li>
+          </ul>
+          <div data-card-brands></div>
+        </div>
+      </aside>
+
+      <div class="empty" data-co-empty hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn" href="index.html#shop">Shop the drop</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="logo" href="index.html">DpFitness</a>
+      <div>© <span data-year></span> DpFitness. Fitness is king.</div>
+    </div>
+    <div class="footer-pay"><span>We accept</span><div data-card-brands></div></div>
+  </footer>
+  <script src="js/store.js"></script>
+</body>
+</html>
